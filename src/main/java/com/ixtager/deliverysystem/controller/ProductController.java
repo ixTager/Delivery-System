@@ -6,14 +6,20 @@ import com.ixtager.deliverysystem.service.product.IProductService;
 import com.ixtager.deliverysystem.request.product.ProductCreateRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+import java.util.List;
+
+@RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
 public class ProductController {
     private final IProductService productService;
+
+    @GetMapping
+    public ResponseEntity<List<Product>> getAllProducts() {
+        return ResponseEntity.ok().body(productService.getAllProducts());
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> showProduct(@PathVariable Long id) {

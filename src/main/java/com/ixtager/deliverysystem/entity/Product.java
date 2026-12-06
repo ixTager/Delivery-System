@@ -24,4 +24,8 @@ public class Product extends ExternalEntity {
 
     @Column(name = "price")
     private BigDecimal price;
+
+    @ManyToOne
+    @JoinColumn(name = "box_id")
+    private Box box;
 }
