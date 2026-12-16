@@ -13,7 +13,7 @@ public class BoxUtil {
             throw new IllegalArgumentException("BoxUpdateRequest is null");
 
         target.setBoxNumber(boxUpdateRequest.getBoxNumber());
-        target.setProducts(boxUpdateRequest.getProductList());
+        target.setProducts(boxUpdateRequest.getProducts());
         return target;
     }
 }

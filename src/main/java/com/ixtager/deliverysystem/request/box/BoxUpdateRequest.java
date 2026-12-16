@@ -10,5 +10,5 @@ import java.util.List;
 @Setter
 public class BoxUpdateRequest {
     private Integer boxNumber;
-    private List<Product> productList;
+    private List<Product> products;
 }

@@ -1,9 +1,6 @@
 package com.ixtager.deliverysystem.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
@@ -17,13 +14,14 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Box extends ExternalEntity {
-    @Column(name = "unique_id")
-    private String uniqueId;
-
-    @Column(name = "boxNumber")
+    @Column(name = "boxNumber", nullable = false)
     private Integer boxNumber;
 
-    @OneToMany
     @Builder.Default
+    @OneToMany(mappedBy = "box")
     private List<Product> products = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "order_id")
+    private Order order;
 }

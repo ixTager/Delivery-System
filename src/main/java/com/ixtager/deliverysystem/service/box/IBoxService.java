@@ -7,6 +7,7 @@ import com.ixtager.deliverysystem.request.box.BoxUpdateRequest;
 import java.util.List;
 
 public interface IBoxService {
+    List<Box> getBoxesByOrderId(Long orderId);
     List<Box> getAllBoxes();
     Box getBoxById(Long id);
     Box getBoxByNumber(Integer number);

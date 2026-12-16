@@ -42,9 +42,9 @@ public class BoxController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Box> deleteBox(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteBox(@PathVariable Long id) {
         boolean isDeleted = boxService.deleteBox(id);
         if (!isDeleted) return ResponseEntity.notFound().build();
-        return ResponseEntity.ok().body(boxService.getBoxById(id));
+        return ResponseEntity.ok().build();
     }
 }

@@ -9,9 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -20,6 +18,13 @@ public class BoxService implements IBoxService {
     private final BoxUtil boxUtil;
 
     @Override
+    @Transactional(readOnly = true)
+    public List<Box> getBoxesByOrderId(Long orderId) {
+        return boxRepository.findBoxesByOrderId(orderId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<Box> getAllBoxes() {
         return boxRepository.findAll();
     }
@@ -42,9 +47,7 @@ public class BoxService implements IBoxService {
     @Transactional
     public Box createBox(BoxCreateRequest boxCreateRequest) {
         Box newBox = Box.builder()
-                .uniqueId(UUID.randomUUID().toString())
                 .boxNumber(boxCreateRequest.getBoxNumber())
-                .products(new ArrayList<>())
                 .build();
         return boxRepository.save(newBox);
     }
